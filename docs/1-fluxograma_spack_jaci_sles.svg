@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 2060" width="1120" height="2060" font-family="DejaVu Sans, Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#15803d"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#b91c1c"/>
+    </marker>
+    <filter id="shadow" x="-3%" y="-3%" width="106%" height="106%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1120" height="2060" fill="#f8fafc"/>
+
+  <!-- Header Banner -->
+  <rect x="40" y="24" width="1040" height="104" rx="12" fill="#0f172a" filter="url(#shadow)"/>
+  <text x="560" y="58" font-size="22" font-weight="bold" fill="#ffffff" text-anchor="middle">Fluxograma: Preparação do Ambiente Linux e Spack-Stack (MPAS-JEDI)</text>
+  <text x="560" y="83" font-size="13.5" fill="#93c5fd" text-anchor="middle" font-weight="bold">Supercomputador JACI (INPE)  •  SUSE Linux Enterprise Server (SLES) / HPE Cray EX</text>
+  <text x="560" y="106" font-size="12.5" fill="#cbd5e1" text-anchor="middle">spack-stack release/2.0.0  •  Spack v1.0.4  •  GCC 12.3.0 (gcc-native)  •  cray-mpich@8.1.31+wrappers  •  mpas-bundle</text>
+
+  <!-- ==================== FASE 1 ==================== -->
+  <rect x="130" y="146" width="860" height="305" rx="12" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.8"/>
+  <rect x="130" y="146" width="860" height="34" rx="12" fill="#1d4ed8"/>
+  <rect x="130" y="166" width="860" height="14" fill="#1d4ed8"/>
+  <text x="150" y="169" font-size="14" font-weight="bold" fill="#ffffff">FASE 1: PREPARAÇÃO DO AMBIENTE SLES NO CLUSTER JACI (INPE)</text>
+
+  <!-- Step 1.1 -->
+  <rect x="170" y="194" width="780" height="104" rx="8" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="190" y="216" font-size="13.5" font-weight="bold" fill="#1e3a8a">1.1 Verificar Ferramentas Base do SLES e Carregar Pilha HPE Cray (Nó de Login)</text>
+  <text x="190" y="236" font-size="12" fill="#334155">Utilitários SLES requeridos: git, git-lfs, cmake, python3, curl, tar, bzip2, xz, zstd, patch, Lmod</text>
+  <rect x="190" y="246" width="740" height="42" rx="5" fill="#f1f5f9"/>
+  <text x="200" y="263" font-size="11.5" font-family="DejaVu Sans Mono, monospace" fill="#0f172a">module load PrgEnv-gnu/8.6.0 gcc-native/12.3 craype-x86-turin cray-mpich/8.1.31 libfabric/1.22.0 cray-pals/1.6.1</text>
+  <text x="200" y="280" font-size="11.5" font-family="DejaVu Sans Mono, monospace" fill="#0369a1">which git git-lfs cmake python3 patch cc CC ftn  # validar disponibilidade no SLES antes do Spack</text>
+
+  <!-- Arrow 1.1 -> 1.2 -->
+  <line x1="560" y1="298" x2="560" y2="322" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Step 1.2 -->
+  <rect x="170" y="324" width="780" height="112" rx="8" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="190" y="346" font-size="13.5" font-weight="bold" fill="#1e3a8a">1.2 Sanitizar Variáveis de Ambiente, Sistema de Arquivos Lustre/Projeto e Limites</text>
+  <text x="190" y="366" font-size="12" fill="#334155">• Desativar ambientes Conda/Mamba ativos (evita conflitos de bibliotecas dinâmicas no linker do SLES)</text>
+  <text x="190" y="384" font-size="12" fill="#334155">• Utilizar diretório de projeto/scratch de alta capacidade (/p/projetos/monan_das/... — reservar ~80 GB)</text>
+  <rect x="190" y="393" width="740" height="34" rx="5" fill="#f1f5f9"/>
+  <text x="200" y="414" font-size="11.5" font-family="DejaVu Sans Mono, monospace" fill="#0f172a">conda deactivate 2&gt;/dev/null; ulimit -s unlimited; export TMPDIR=/p/projetos/monan_das/$USER/tmp</text>
+
+  <!-- Arrow Phase 1 -> Phase 2 -->
+  <line x1="560" y1="451" x2="560" y2="482" stroke="#334155" stroke-width="2.2" marker-end="url(#arrow)"/>
+
+  <!-- ==================== FASE 2 ==================== -->
+  <rect x="130" y="484" width="860" height="232" rx="12" fill="#f0fdf4" stroke="#86efac" stroke-width="1.8"/>
+  <rect x="130" y="484" width="860" height="34" rx="12" fill="#15803d"/>
+  <rect x="130" y="504" width="860" height="14" fill="#15803d"/>
+  <text x="150" y="507" font-size="14" font-weight="bold" fill="#ffffff">FASE 2: OBTENÇÃO E INICIALIZAÇÃO DO SPACK-STACK 2.0.0 (SPACK V1.0.4)</text>
+
+  <!-- Step 2.1 -->
+  <rect x="170" y="532" width="780" height="76" rx="8" fill="#ffffff" stroke="#bbf7d0" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="190" y="554" font-size="13.5" font-weight="bold" fill="#14532d">2.1 Clonar Repositório Oficial JCSDA/spack-stack (Release 2.0.0 + Submódulos Spack v1.0.4)</text>
+  <rect x="190" y="564" width="740" height="34" rx="5" fill="#f1f5f9"/>
+  <text x="200" y="585" font-size="11.5" font-family="DejaVu Sans Mono, monospace" fill="#0f172a">git clone -b release/2.0.0 --recurse-submodules https://github.com/JCSDA/spack-stack.git</text>
+
+  <!-- Arrow 2.1 -> 2.2 -->
+  <line x1="560" y1="608" x2="560" y2="630" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Step 2.2 -->
+  <rect x="170" y="632" width="780" height="72" rx="8" fill="#ffffff" stroke="#bbf7d0" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="190" y="654" font-size="13.5" font-weight="bold" fill="#14532d">2.2 Inicializar o Spack v1.0.4 e a Extensão spack-stack no Shell</text>
+  <rect x="190" y="663" width="740" height="32" rx="5" fill="#f1f5f9"/>
+  <text x="200" y="683" font-size="11.5" font-family="DejaVu Sans Mono, monospace" fill="#0f172a">cd spack-stack &amp;&amp; source setup.sh &amp;&amp; spack --version   # confirma 1.0.4</text>
+
+  <!-- Arrow Phase 2 -> Phase 3 -->
+  <line x1="560" y1="716" x2="560" y2="746" stroke="#334155" stroke-width="2.2" marker-end="url(#arrow)"/>
+
+  <!-- ==================== FASE 3 ==================== -->
+  <rect x="130" y="748" width="860" height="442" rx="12" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.8"/>
+  <rect x="130" y="748" width="860" height="34" rx="12" fill="#b45309"/>
+  <rect x="130" y="768" width="860" height="14" fill="#b45309"/>
+  <text x="150" y="771" font-size="14" font-weight="bold" fill="#ffffff">FASE 3: CRIAÇÃO E CONFIGURAÇÃO DO AMBIENTE (SITE LINUX.DEFAULT + OVERLAY CRAY)</text>
+
+  <!-- Step 3.1 -->
+  <rect x="170" y="796" width="780" height="86" rx="8" fill="#ffffff" stroke="#fde68a" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="190" y="818" font-size="13.5" font-weight="bold" fill="#78350f">3.1 Criar e Ativar o Ambiente Baseado no Template unified-dev</text>
+  <rect x="190" y="827" width="740" height="45" rx="5" fill="#f1f5f9"/>
+  <text x="200" y="844" font-size="11.5" font-family="DejaVu Sans Mono, monospace" fill="#0f172a">spack stack create env --site=linux.default --template=unified-dev --name=mpas-jedi-env</text>
+  <text x="200" y="862" font-size="11.5" font-family="DejaVu Sans Mono, monospace" fill="#0f172a">spack env activate -p envs/mpas-jedi-env &amp;&amp; export SPACK_SYSTEM_CONFIG_PATH="$PWD/envs/mpas-jedi-env/site"</text>
+
+  <!-- Arrow 3.1 -> 3.2 -->
+  <line x1="560" y1="882" x2="560" y2="904" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Step 3.2 -->
+  <rect x="170" y="906" width="780" height="156" rx="8" fill="#ffffff" stroke="#fde68a" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="190" y="928" font-size="13.5" font-weight="bold" fill="#78350f">3.2 Configurar site/packages.yaml (Spack v1.0.4: Compilador e MPI como Pacotes Externos)</text>
+  <text x="190" y="947" font-size="12" fill="#334155">• Registrar pacotes base do SLES (spack external find --scope system) e bloquear openmpi/mpich (buildable: false)</text>
+  <rect x="190" y="955" width="740" height="96" rx="5" fill="#f1f5f9"/>
+  <text x="200" y="972" font-size="11" font-family="DejaVu Sans Mono, monospace" fill="#0f172a">c/cxx/fortran: require: [gcc@12.3.0] | gcc: buildable: false, prefix: /opt/cray/pe/gcc-native/12</text>
+  <text x="200" y="989" font-size="11" font-family="DejaVu Sans Mono, monospace" fill="#0f172a">all: providers: { mpi: [cray-mpich], zlib-api: [zlib] }  |  mpi: require: [cray-mpich@8.1.31+wrappers]</text>
+  <text x="200" y="1006" font-size="11" font-family="DejaVu Sans Mono, monospace" fill="#0f172a">cray-mpich: buildable: false, prefix: .../wrappers/cray-mpich-overlay (modules: PrgEnv-gnu, cray-mpich/8.1.31)</text>
+  <text x="200" y="1023" font-size="11" font-family="DejaVu Sans Mono, monospace" fill="#0369a1">extra_attributes: environment: set: { MPICC: .../craype/2.7.33/bin/cc, MPICXX: .../CC, MPIFC/F77/F90: .../ftn }</text>
+  <text x="200" y="1040" font-size="11" font-family="DejaVu Sans Mono, monospace" fill="#475569">Nota SLES: verifique se /usr/bin/ld e binutils do SLES estão visíveis no PATH junto ao gcc-native/12.3</text>
+
+  <!-- Arrow 3.2 -> 3.3 -->
+  <line x1="560" y1="1062" x2="560" y2="1084" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Step 3.3 -->
+  <rect x="170" y="1086" width="780" height="90" rx="8" fill="#ffffff" stroke="#fde68a" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="190" y="1108" font-size="13.5" font-weight="bold" fill="#78350f">3.3 Otimizar envs/mpas-jedi-env/spack.yaml para o mpas-bundle</text>
+  <text x="190" y="1127" font-size="12" fill="#334155">Manter a especificação jedi-mpas-env (ESMF, PIO, NetCDF-Fortran, ecbuild, eckit, fckit, atlas, CRTM)</text>
+  <rect x="190" y="1136" width="740" height="30" rx="5" fill="#f1f5f9"/>
+  <text x="200" y="1155" font-size="11.5" font-family="DejaVu Sans Mono, monospace" fill="#0f172a">jedi-mpas-env +crtm ~rttov   # evita download/compilação de coeficientes extras se não usar RTTOV</text>
+
+  <!-- Arrow Phase 3 -> Phase 4 -->
+  <line x1="560" y1="1190" x2="560" y2="1220" stroke="#334155" stroke-width="2.2" marker-end="url(#arrow)"/>
+
+  <!-- ==================== FASE 4 ==================== -->
+  <rect x="130" y="1222" width="860" height="414" rx="12" fill="#faf5ff" stroke="#d8b4fe" stroke-width="1.8"/>
+  <rect x="130" y="1222" width="860" height="34" rx="12" fill="#6d28d9"/>
+  <rect x="130" y="1242" width="860" height="14" fill="#6d28d9"/>
+  <text x="150" y="1245" font-size="14" font-weight="bold" fill="#ffffff">FASE 4: CONCRETIZAÇÃO, COMPILAÇÃO E GERAÇÃO DOS MÓDULOS LMOD</text>
+
+  <!-- Step 4.1 -->
+  <rect x="170" y="1270" width="780" height="72" rx="8" fill="#ffffff" stroke="#e9d5ff" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="190" y="1292" font-size="13.5" font-weight="bold" fill="#4c1d95">4.1 Resolver Árvore de Dependências (Concretização no Spack v1.0.4)</text>
+  <rect x="190" y="1301" width="740" height="32" rx="5" fill="#f1f5f9"/>
+  <text x="200" y="1321" font-size="11.5" font-family="DejaVu Sans Mono, monospace" fill="#0f172a">spack concretize 2&gt;&amp;1 | tee log.concretize</text>
+
+  <!-- Arrow 4.1 -> Decision -->
+  <line x1="560" y1="1342" x2="560" y2="1364" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Decision Diamond -->
+  <polygon points="560,1366 715,1406 560,1446 405,1406" fill="#fef2f2" stroke="#dc2626" stroke-width="2" filter="url(#shadow)"/>
+  <text x="560" y="1402" font-size="12.5" font-weight="bold" fill="#991b1b" text-anchor="middle">Concretização</text>
+  <text x="560" y="1418" font-size="12.5" font-weight="bold" fill="#991b1b" text-anchor="middle">sem erros?</text>
+
+  <!-- Loop NO -> Back to Step 3.2 (Corredor esquerdo limpo x=68) -->
+  <path d="M 405 1406 L 68 1406 L 68 984 L 166 984" fill="none" stroke="#b91c1c" stroke-width="2.2" stroke-dasharray="6,4" marker-end="url(#arrow-red)"/>
+  <rect x="245" y="1393" width="46" height="22" rx="4" fill="#fee2e2" stroke="#fca5a5" stroke-width="1"/>
+  <text x="268" y="1408" font-size="11" font-weight="bold" fill="#b91c1c" text-anchor="middle">NÃO</text>
+  <rect x="14" y="1175" width="108" height="38" rx="5" fill="#fff1f2" stroke="#fecdd3" stroke-width="1"/>
+  <text x="68" y="1191" font-size="10.5" font-weight="bold" fill="#991b1b" text-anchor="middle">Ajustar YAML</text>
+  <text x="68" y="1205" font-size="10" fill="#b91c1c" text-anchor="middle">Revisar packages</text>
+
+  <!-- Arrow YES -> Step 4.2 -->
+  <line x1="560" y1="1446" x2="560" y2="1474" stroke="#15803d" stroke-width="2.2" marker-end="url(#arrow-green)"/>
+  <rect x="570" y="1450" width="38" height="20" rx="4" fill="#dcfce7"/>
+  <text x="589" y="1464" font-size="11" font-weight="bold" fill="#15803d" text-anchor="middle">SIM</text>
+
+  <!-- Step 4.2 -->
+  <rect x="170" y="1476" width="780" height="72" rx="8" fill="#ffffff" stroke="#e9d5ff" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="190" y="1498" font-size="13.5" font-weight="bold" fill="#4c1d95">4.2 Compilar e Instalar Todas as Dependências (Nó de Login ou Job Interativo Slurm)</text>
+  <rect x="190" y="1507" width="740" height="32" rx="5" fill="#f1f5f9"/>
+  <text x="200" y="1527" font-size="11.5" font-family="DejaVu Sans Mono, monospace" fill="#0f172a">spack install --verbose --fail-fast 2&gt;&amp;1 | tee log.install</text>
+
+  <!-- Arrow 4.2 -> 4.3 -->
+  <line x1="560" y1="1548" x2="560" y2="1566" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Step 4.3 -->
+  <rect x="170" y="1568" width="780" height="56" rx="8" fill="#ffffff" stroke="#e9d5ff" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="190" y="1588" font-size="13.5" font-weight="bold" fill="#4c1d95">4.3 Gerar Módulos Lmod (Lua) e Meta-Módulos do spack-stack</text>
+  <rect x="190" y="1595" width="740" height="23" rx="4" fill="#f1f5f9"/>
+  <text x="200" y="1610" font-size="11.5" font-family="DejaVu Sans Mono, monospace" fill="#0f172a">spack module lmod refresh -y &amp;&amp; spack stack setup-meta-modules</text>
+
+  <!-- Arrow Phase 4 -> Phase 5 -->
+  <line x1="560" y1="1636" x2="560" y2="1666" stroke="#334155" stroke-width="2.2" marker-end="url(#arrow)"/>
+
+  <!-- ==================== FASE 5 ==================== -->
+  <rect x="130" y="1668" width="860" height="314" rx="12" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.8"/>
+  <rect x="130" y="1668" width="860" height="34" rx="12" fill="#0f766e"/>
+  <rect x="130" y="1688" width="860" height="14" fill="#0f766e"/>
+  <text x="150" y="1691" font-size="14" font-weight="bold" fill="#ffffff">FASE 5: COMPILAÇÃO E VALIDAÇÃO DO MPAS-BUNDLE (MPAS-JEDI NA JACI)</text>
+
+  <!-- Step 5.1 -->
+  <rect x="170" y="1716" width="780" height="90" rx="8" fill="#ffffff" stroke="#99f6e4" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="190" y="1738" font-size="13.5" font-weight="bold" fill="#115e59">5.1 Carregar os Meta-Módulos Gerados (GCC 12.3.0 + cray-mpich 8.1.31)</text>
+  <rect x="190" y="1747" width="740" height="48" rx="5" fill="#f1f5f9"/>
+  <text x="200" y="1765" font-size="11.5" font-family="DejaVu Sans Mono, monospace" fill="#0f172a">module purge &amp;&amp; module use &lt;spack-stack&gt;/envs/mpas-jedi-env/install/modulefiles/Core</text>
+  <text x="200" y="1784" font-size="11.5" font-family="DejaVu Sans Mono, monospace" fill="#0f172a">module load stack-gcc/12.3.0 stack-cray-mpich/8.1.31 stack-python jedi-mpas-env</text>
+
+  <!-- Arrow 5.1 -> 5.2 -->
+  <line x1="560" y1="1806" x2="560" y2="1828" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Step 5.2 -->
+  <rect x="170" y="1830" width="780" height="138" rx="8" fill="#ffffff" stroke="#99f6e4" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="190" y="1852" font-size="13.5" font-weight="bold" fill="#115e59">5.2 Clonar mpas-bundle, Configurar via CMake/ecbuild, Compilar e Validar (Slurm)</text>
+  <rect x="190" y="1862" width="740" height="94" rx="5" fill="#f1f5f9"/>
+  <text x="200" y="1880" font-size="11.5" font-family="DejaVu Sans Mono, monospace" fill="#0f172a">git lfs install &amp;&amp; git clone -b release/4.0.0 https://github.com/JCSDA/mpas-bundle.git code</text>
+  <text x="200" y="1898" font-size="11.5" font-family="DejaVu Sans Mono, monospace" fill="#0f172a">mkdir build &amp;&amp; cd build &amp;&amp; cmake ../code -DMPAS_DOUBLE_PRECISION=ON</text>
+  <text x="200" y="1917" font-size="11.5" font-family="DejaVu Sans Mono, monospace" fill="#0f172a">make -j16   # reservar ~3 GB RAM por thread C++; submeter via srun/sbatch se necessário</text>
+  <text x="200" y="1936" font-size="11.5" font-family="DejaVu Sans Mono, monospace" fill="#0369a1">cd mpas-jedi &amp;&amp; srun -n 4 ctest --output-on-failure   # execução paralela via Slurm/Cray PALS</text>
+
+  <!-- Footer Note -->
+  <rect x="40" y="1996" width="1040" height="44" rx="8" fill="#e2e8f0"/>
+  <text x="560" y="2014" font-size="11.5" fill="#334155" text-anchor="middle">Ambiente JACI / INPE (SLES + HPE Cray): Nós de computação podem não ter acesso externo — clone os repositórios no nó de login.</text>
+  <text x="560" y="2031" font-size="11.5" fill="#475569" text-anchor="middle">No Spack v1.0.4, compiladores são pacotes externos em packages.yaml; os wrappers Cray (cc/CC/ftn) são injetados via cray-mpich-overlay.</text>
+</svg>
